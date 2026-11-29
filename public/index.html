@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Levflex Agent</title>
+<style>
+:root{--bg:#0b0d0e;--panel:#14171a;--raised:#1b1f23;--fg:#f5f6f7;--muted:rgba(245,246,247,.6);--line:rgba(245,246,247,.14);--warn:#fcd34d;--bad:#fca5a5;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);-webkit-font-smoothing:antialiased}
+button,textarea,input{font:inherit;color:inherit}
+.app{display:flex;flex-direction:column;height:100%;max-width:720px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid var(--line)}
+header .t{flex:1;min-width:0}
+header h1{margin:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header p{margin:2px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{background:none;border:0;height:44px;padding:0 8px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.hbtn:hover{color:var(--fg)}
+main{flex:1;overflow-y:auto;padding:20px 16px;overscroll-behavior:contain}
+.msg{border:1px solid var(--line);background:var(--panel);padding:12px 16px;font-size:15px;line-height:1.6;max-width:94%}
+.msg p{margin:0}.msg p+p,.msg p+ul,.msg ul+p,.msg p+ol,.msg ol+p{margin-top:.6em}
+.msg ul,.msg ol{margin:.4em 0 0;padding-left:1.2em}.msg a{color:var(--fg);text-underline-offset:3px}
+.msg.err{border-color:rgba(248,113,113,.35);background:rgba(127,29,29,.25);color:#fee2e2}
+.you{display:flex;justify-content:flex-end}.you p{margin:0;max-width:85%;background:var(--fg);color:var(--bg);padding:10px 16px;font-size:15px;line-height:1.6;white-space:pre-wrap}
+ol.conv{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+ol.conv>li{display:grid;gap:10px}
+.card{border:1px solid rgba(245,246,247,.25);background:var(--raised);padding:16px;max-width:94%}
+.card .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.card ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.card li{font-size:14px;color:rgba(245,246,247,.78)}.card li:first-child{font-size:22px;color:var(--fg);font-weight:600;line-height:1.25}
+.row{display:flex;gap:8px;margin-top:14px}
+.pri,.sec{flex:1;height:44px;border:1px solid var(--fg);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.pri{background:var(--fg);color:var(--bg)}.sec{background:none;border-color:rgba(245,246,247,.3)}
+.pri:disabled,.sec:disabled{opacity:.55}
+.status{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.undo{height:40px;padding:0 16px;background:none;border:1px solid rgba(245,246,247,.3);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:8px}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(245,246,247,.25);color:var(--fg);text-decoration:none;font-size:13px}
+.starters{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:12px}
+.starters button{min-height:44px;padding:8px 14px;border:1px solid rgba(245,246,247,.2);background:none;text-align:left;font-size:14px;cursor:pointer}
+.label{margin-top:24px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,246,247,.45)}
+form.compose{border-top:1px solid var(--line);padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+.box{display:flex;align-items:flex-end;gap:8px;border:1px solid rgba(245,246,247,.2);background:var(--panel);padding:8px 12px}
+.box:focus-within{border-color:rgba(245,246,247,.6)}
+textarea{flex:1;resize:none;background:none;border:0;outline:none;font-size:16px;line-height:24px;max-height:128px;min-height:28px;padding:4px 0}
+textarea::placeholder{color:rgba(245,246,247,.4)}
+.icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid rgba(245,246,247,.25);background:none;cursor:pointer}
+.icon.send{background:var(--fg);color:var(--bg);border-color:var(--fg)}.icon:disabled{opacity:.3}
+.icon.rec{border-color:#f87171;color:#fca5a5}
+.note{margin:8px 4px 0;font-size:11px;line-height:1.4;color:rgba(245,246,247,.45)}
+.alert{margin:0 4px 8px;font-size:12px;line-height:1.4;color:var(--warn)}
+.typing{display:inline-flex;gap:4px;border:1px solid var(--line);background:var(--panel);padding:14px 16px;width:max-content}
+.typing span{width:6px;height:6px;background:rgba(245,246,247,.8);animation:dot 1.2s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.login{flex:1;display:grid;place-items:center;padding:24px}.login form{width:100%;max-width:340px;display:grid;gap:12px}
+.login h1{margin:0 0 4px;font-size:22px}.login p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.login input{height:48px;padding:0 14px;background:var(--panel);border:1px solid rgba(245,246,247,.25);font-size:16px;outline:none}
+.mem{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}.mem li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--panel);padding:12px 16px;font-size:14px;line-height:1.5}
+.diag{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}textarea:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.typing span{animation:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const $app = document.getElementById("app");
+const STORE = "levflex-agent";
+const STARTERS = ["Who's on today?", "How much have I made this month?", "Who hasn't come in for 3 weeks?", "How do I set up a 10-pack?"];
+const MIC_ERRORS = {
+  "not-allowed": "The microphone is blocked. Allow it for this site in your browser, then reload.",
+  "service-not-allowed": "Speech typing is off in this browser. Type instead.",
+  "audio-capture": "No microphone was found.",
+  network: "Speech typing needs an internet connection.",
+  "no-speech": "I didn't hear anything. Tap the mic and start talking.",
+};
+let state = load();
+let busy = false, listening = false, rec = null, micError = "", view = "chat", status = null;
+
+function load() { try { return JSON.parse(sessionStorage.getItem(STORE)) || { conversationId: null, items: [] }; } catch { return { conversationId: null, items: [] }; } }
+function save() { try { sessionStorage.setItem(STORE, JSON.stringify({ conversationId: state.conversationId, items: state.items.slice(-80) })); } catch {} }
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+function inline(s) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function md(text) {
+  return String(text).replace(/\r\n?/g, "\n").trim().split(/\n{2,}/).map((block) => {
+    const lines = block.split("\n");
+    if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-*•]\s+/, ""))}</li>`).join("")}</ul>`;
+    if (lines.every((l) => /^\s*\d+[.)]\s+/.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\s*\d+[.)]\s+/, ""))}</li>`).join("")}</ol>`;
+    return `<p>${lines.map(inline).join("<br>")}</p>`;
+  }).join("");
+}
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "/api/login") { renderLogin(); throw new Error("signed out"); }
+  if (!r.ok) throw new Error(data.error || "The agent is unavailable right now.");
+  return data;
+}
+
+function renderLogin(error = "") {
+  $app.innerHTML = `<div class="login"><form id="lf"><h1>Levflex Agent</h1><p>Your gym's personal agent. Enter your passcode to continue.</p>
+    <input id="pc" type="password" inputmode="text" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode" required>
+    ${error ? `<p class="alert" role="alert">${esc(error)}</p>` : ""}<button class="pri" type="submit">Continue</button></form></div>`;
+  document.getElementById("lf").onsubmit = async (e) => {
+    e.preventDefault();
+    try { await api("/api/login", { passcode: document.getElementById("pc").value }); boot(); } catch (err) { renderLogin(err.message); }
+  };
+  document.getElementById("pc").focus();
+}
+
+function cardHtml(c) {
+  const canUndo = c.status === "done" && c.undoUntil && new Date(c.undoUntil) > new Date();
+  const lines = c.lines.map((l) => `<li>${esc(l)}</li>`).join("");
+  const foot = c.status === "pending"
+    ? `<div class="row"><button class="pri" data-act="confirm" data-token="${c.token}" ${busy ? "disabled" : ""}>Confirm</button><button class="sec" data-act="cancel" data-token="${c.token}" ${busy ? "disabled" : ""}>Cancel</button></div>`
+    : `<div class="status"><span>${{ done: "✓ Done", cancelled: "Cancelled", undone: "Undone", failed: "Didn't go through" }[c.status] || c.status}</span>${canUndo ? `<button class="undo" data-act="undo" data-token="${c.token}" ${busy ? "disabled" : ""}>Undo</button>` : ""}</div>`;
+  return `<div class="card" data-status="${c.status}"><div class="k">${esc(c.title)}</div><ul>${lines}</ul>${foot}</div>`;
+}
+
+function render() {
+  const gym = status?.gym?.name || "Your gym";
+  const items = state.items.map((m) => m.role === "user"
+    ? `<li class="you"><p>${esc(m.text)}</p></li>`
+    : `<li><div class="msg ${m.error ? "err" : ""}">${md(m.text)}</div>${(m.cards || []).map(cardHtml).join("")}${m.links?.length ? `<div class="links">${m.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} →</a>`).join("")}</div>` : ""}</li>`).join("");
+  const empty = state.items.length ? "" : `<div class="msg"><p>Tell me what happened or what you need, and I'll handle it in Levflex. I'll always show you a change before I make it.</p><p style="color:var(--muted)">I can check your schedule, income and clients, record cash, check, Zelle or Venmo payments, mark attendance, and show you where anything is.</p></div>
+    <div class="label">Try</div><div class="starters">${STARTERS.map((s) => `<button data-starter="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
+  const memView = view === "memory";
+  const canTalk = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  $app.innerHTML = `
+    <header><div class="t"><h1>Levflex Agent</h1><p>${esc(gym)} · on a Fly.io Sprite</p></div>
+      <button class="hbtn" id="memBtn">${memView ? "Back" : "Memory"}</button>
+      ${!memView && state.items.length ? `<button class="hbtn" id="newBtn">New</button>` : ""}</header>
+    <main id="main" aria-live="polite">${memView ? `<div id="mem"><p class="msg">Things I remember about ${esc(gym)}. They're kept in Levflex, so you can also see them in your dashboard.</p><ul class="mem"><li>Loading…</li></ul>
+      <div class="diag">Connections: Claude via ${esc(status?.claude || "?")}; Levflex via ${esc(status?.levflex || "?")}.</div></div>`
+      : `${empty}<ol class="conv">${items}${busy ? `<li><div class="typing" aria-label="Working"><span></span><span></span><span></span></div></li>` : ""}</ol>`}</main>
+    ${memView ? "" : `<form class="compose" id="cf">${micError && !listening ? `<p class="alert" role="alert">${esc(micError)}</p>` : ""}${listening ? `<p class="alert" role="status">Listening… tap the mic again when you're done</p>` : ""}
+      <div class="box"><textarea id="in" rows="1" maxlength="2000" aria-label="Message" placeholder="${canTalk ? "Type or tap the mic…" : "Type a message…"}"></textarea>
+      ${canTalk ? `<button type="button" class="icon ${listening ? "rec" : ""}" id="mic" aria-label="${listening ? "Stop listening" : "Speak instead of typing"}" aria-pressed="${listening}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></button>` : ""}
+      <button type="submit" class="icon send" aria-label="Send" ${busy ? "disabled" : ""}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h12M11 6l6 6-6 6"/></svg></button></div>
+      <p class="note">Answers are generated by AI (Claude) from your gym's data. Nothing changes until you press Confirm. Don't share card numbers or passwords.</p></form>`}`;
+  const main = document.getElementById("main");
+  main.scrollTop = main.scrollHeight;
+  bind();
+  if (memView) loadMemory();
+}
+
+function bind() {
+  document.getElementById("memBtn").onclick = () => { view = view === "memory" ? "chat" : "memory"; render(); };
+  const nb = document.getElementById("newBtn"); if (nb) nb.onclick = () => { state = { conversationId: null, items: [] }; save(); render(); };
+  document.querySelectorAll("[data-starter]").forEach((b) => (b.onclick = () => send(b.dataset.starter)));
+  document.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => act(b.dataset.act, b.dataset.token)));
+  const f = document.getElementById("cf"); if (!f) return;
+  const ta = document.getElementById("in");
+  f.onsubmit = (e) => { e.preventDefault(); send(ta.value); };
+  ta.oninput = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 128) + "px"; };
+  ta.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(ta.value); } };
+  const mic = document.getElementById("mic"); if (mic) mic.onclick = toggleMic;
+  if (!busy) ta.focus();
+}
+
+async function send(text) {
+  text = String(text || "").trim();
+  if (!text || busy) return;
+  rec?.stop();
+  state.items.push({ role: "user", text });
+  busy = true; render();
+  try {
+    const r = await api("/api/chat", { conversationId: state.conversationId, message: text });
+    state.conversationId = r.conversationId;
+    state.items.push({ role: "bot", text: r.reply, cards: r.cards, links: r.links });
+  } catch (e) { if (e.message !== "signed out") state.items.push({ role: "bot", text: e.message, error: true }); }
+  busy = false; save(); render();
+}
+
+async function act(action, token) {
+  if (busy) return;
+  busy = true; render();
+  try {
+    const r = await api("/api/card", { conversationId: state.conversationId, token, action });
+    if (r.card) for (const m of state.items) m.cards = (m.cards || []).map((c) => (c.token === token ? r.card : c));
+    state.items.push({ role: "bot", text: r.reply, links: r.links });
+  } catch (e) { if (e.message !== "signed out") state.items.push({ role: "bot", text: e.message, error: true }); }
+  busy = false; save(); render();
+}
+
+function toggleMic() {
+  if (listening) { rec?.stop(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  const ta = document.getElementById("in");
+  const before = ta.value.trim();
+  rec = new SR(); rec.lang = navigator.language || "en-US"; rec.interimResults = true; rec.continuous = false;
+  rec.onresult = (e) => { const heard = Array.from(e.results).map((x) => x[0]?.transcript || "").join(""); document.getElementById("in").value = before ? `${before} ${heard}` : heard; };
+  rec.onend = () => { const v = document.getElementById("in")?.value || ""; listening = false; rec = null; render(); document.getElementById("in").value = v; };
+  rec.onerror = (e) => { micError = MIC_ERRORS[e.error] ?? (e.error === "aborted" ? "" : "The microphone stopped. Tap it to try again, or type instead."); };
+  micError = ""; listening = true;
+  const v = ta.value; render(); document.getElementById("in").value = v;
+  try { rec.start(); } catch { listening = false; micError = "The microphone couldn't start. Reload and try again."; render(); }
+}
+
+async function loadMemory() {
+  const ul = document.querySelector(".mem");
+  try {
+    const { memories } = await api("/api/memory");
+    ul.innerHTML = memories.length ? memories.map((m) => `<li>${esc(m.text)}</li>`).join("") : `<li>Nothing yet. Tell me things like "Remember that drop-ins are $20 cash."</li>`;
+  } catch (e) { ul.innerHTML = `<li>${esc(e.message)}</li>`; }
+}
+
+async function boot() {
+  try { status = await api("/api/status"); } catch (e) { if (e.message === "signed out") return; }
+  render();
+}
+boot();
+</script>
+</body>
+</html>

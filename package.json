@@ -1,0 +1,17 @@
+{
+  "name": "levflex-agent",
+  "version": "0.1.0",
+  "description": "A personal agent for gym owners that lives on a Fly.io Sprite: runs the owner's Levflex dashboard from a chat (type or talk), always confirming before it changes anything.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "check": "node --check src/server.mjs && node --check src/agent.mjs && node --check src/gateway.mjs && node --check src/store.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.3.0"
+  }
+}

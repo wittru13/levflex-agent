@@ -217,7 +217,7 @@ function setInput(value) {
 async function send(text) {
   text = String(text || "").trim();
   if (!text || busy) return;
-  rec?.stop();
+  if (rec) { const r = rec; rec = null; listening = false; clearTimeout(micTimer); try { r.abort(); } catch {} }
   state.items.push({ role: "user", text });
   busy = true; render();
   try {
@@ -239,19 +239,58 @@ async function act(action, token) {
   busy = false; save(); render();
 }
 
+// Each tap makes a fresh recognizer. Safari (iPhone especially) can fire a
+// finished recognizer's events late, or never fire "end" at all, which used to
+// leave the mic looking on while nothing was listening. So: events from an old
+// recognizer are ignored, the old one is aborted before a new one starts, and a
+// watchdog resets the mic if it never starts hearing or goes quiet.
+let micTimer = null;
+function micDone(r, message) {
+  if (r !== rec) return;
+  clearTimeout(micTimer); micTimer = null;
+  const v = document.getElementById("in")?.value || "";
+  if (message !== undefined) micError = message;
+  listening = false; rec = null;
+  try { r.abort(); } catch {}
+  render(); setInput(v);
+}
+function micWatch(r, ms, message) {
+  clearTimeout(micTimer);
+  micTimer = setTimeout(() => micDone(r, message), ms);
+}
+// Leaving the app mid-listen can strand the recognizer; drop it so the next tap starts clean.
+document.addEventListener("visibilitychange", () => { if (document.hidden && rec) micDone(rec); });
 function toggleMic() {
-  if (listening) { rec?.stop(); return; }
+  if (listening && rec) {
+    const r = rec;
+    try { r.stop(); } catch {}
+    micWatch(r, 1500); // Safari sometimes never sends "end" after stop()
+    return;
+  }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return;
+  if (rec) { try { rec.abort(); } catch {} rec = null; }
   const ta = document.getElementById("in");
   const before = ta.value.trim();
-  rec = new SR(); rec.lang = navigator.language || "en-US"; rec.interimResults = true; rec.continuous = false;
-  rec.onresult = (e) => { const heard = Array.from(e.results).map((x) => x[0]?.transcript || "").join(""); setInput(before ? `${before} ${heard}` : heard); };
-  rec.onend = () => { const v = document.getElementById("in")?.value || ""; listening = false; rec = null; render(); setInput(v); };
-  rec.onerror = (e) => { micError = MIC_ERRORS[e.error] ?? (e.error === "aborted" ? "" : "The microphone stopped. Tap it to try again, or type instead."); };
+  const r = new SR(); rec = r;
+  r.lang = navigator.language || "en-US"; r.interimResults = true; r.continuous = false;
+  r.onaudiostart = () => { if (r === rec) micWatch(r, 8000, MIC_ERRORS["no-speech"]); };
+  r.onresult = (e) => {
+    if (r !== rec) return;
+    const heard = Array.from(e.results).map((x) => x[0]?.transcript || "").join("");
+    setInput(before ? `${before} ${heard}` : heard);
+    micWatch(r, 4000); // stop if they've gone quiet
+  };
+  r.onend = () => micDone(r);
+  r.onerror = (e) => {
+    if (r !== rec) return;
+    micDone(r, MIC_ERRORS[e.error] ?? (e.error === "aborted" ? "" : "The microphone stopped. Tap it to try again, or type instead."));
+  };
   micError = ""; listening = true;
   const v = ta.value; render(); setInput(v);
-  try { rec.start(); } catch { listening = false; micError = "The microphone couldn't start. Reload and try again."; render(); }
+  // If the mic never turns on (iPhone after the first use), say so instead of sitting there.
+  micWatch(r, 4000, "The microphone didn't start. Tap it again, or type instead.");
+  try { r.start(); } catch { micDone(r, "The microphone couldn't start. Reload and try again."); }
 }
 
 async function loadMemory() {

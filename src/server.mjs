@@ -50,6 +50,10 @@ async function readJson(req) {
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://local");
+  if (url.pathname.startsWith("/api/")) {
+    const t0 = Date.now();
+    res.on("finish", () => console.info(`[http] ${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - t0}ms`));
+  }
   try {
     if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
       const html = await readFile(join(ROOT, "public", "index.html"));

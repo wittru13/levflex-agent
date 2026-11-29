@@ -4,7 +4,7 @@
   "description": "A personal agent for gym owners that lives on a Fly.io Sprite: runs the owner's Levflex dashboard from a chat (type or talk), always confirming before it changes anything.",
   "type": "module",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node src/server.mjs",

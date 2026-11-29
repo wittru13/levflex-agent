@@ -1,21 +1,53 @@
-MIT License
+PROPRIETARY AND CONFIDENTIAL — ALL RIGHTS RESERVED
 
-Copyright (c) 2026 WLT Ventures LLC (Levflex)
+Copyright (c) 2026 WLT Ventures LLC, doing business as Levflex. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository, including all source code, documentation, images, videos,
+designs, prompts and other materials in it (the "Software"), is the
+proprietary property of WLT Ventures LLC d/b/a Levflex ("Levflex") and is
+protected by copyright and other intellectual property laws.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. NO LICENSE GRANTED. No license or other right is granted to you, by
+   implication, estoppel or otherwise, under any copyright, patent, trademark,
+   trade secret or other right of Levflex. The Software being publicly visible
+   does not make it open source or place it in the public domain.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. PERMITTED VIEWING ONLY. You may view the Software on GitHub only to the
+   extent required by GitHub's Terms of Service, and judges of the Fly.io
+   Hacksgiving 2026 hackathon may view, run and evaluate it solely for judging
+   that event. Nothing else is permitted.
+
+3. RESTRICTIONS. Except as stated in section 2, you may not, in whole or in
+   part, and whether for commercial or non-commercial purposes:
+   (a) copy, reproduce, download, clone, fork (beyond what GitHub's Terms of
+       Service require) or mirror the Software;
+   (b) use, run, execute, deploy or host the Software, or offer it as a
+       service;
+   (c) modify, adapt, translate or create derivative works of the Software;
+   (d) distribute, publish, sublicense, sell, rent, lease, lend or otherwise
+       make the Software available to anyone;
+   (e) reverse engineer, decompile or disassemble the Software, or use it to
+       build a competing product or service;
+   (f) use the Software, or any part of it, to train, fine-tune, evaluate or
+       benchmark any machine learning or artificial intelligence model, or
+       include it in any dataset; or
+   (g) remove or alter any copyright, trademark or proprietary notice.
+
+4. TRADEMARKS. "Levflex", the Levflex logo and related names and marks are
+   trademarks of Levflex. No right to use them is granted.
+
+5. FEEDBACK. Any suggestions or feedback you give about the Software may be
+   used by Levflex without restriction or obligation to you.
+
+6. TERMINATION. Any use of the Software in breach of this notice is
+   unauthorized and automatically ends any permission you may have had.
+   Levflex may enforce its rights to the fullest extent of the law, including
+   by seeking injunctive relief and damages.
+
+7. NO WARRANTY; NO LIABILITY. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
+   WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT WILL LEVFLEX BE LIABLE
+   FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM OR CONNECTED TO THE
+   SOFTWARE OR ANY ACCESS TO IT.
+
+For licensing or other permission requests, contact Levflex at
+https://levflex.com.

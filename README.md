@@ -26,7 +26,7 @@ A personal agent for gym owners that runs on a Fly.io Sprite. Owners ask what's 
 
 <div align="center">
 
-https://github.com/user-attachments/assets/ece00c6e-e6f3-43f3-87b5-4223e66548d8
+https://github.com/user-attachments/assets/373d8c30-b49a-46dc-9601-43b9c52aaed3
 
 Press play for the 1-minute demo, with sound.
 

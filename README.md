@@ -1,6 +1,5 @@
 
 
-https://github.com/user-attachments/assets/e535328b-21e0-470c-90a2-e8fb28fb05dd
 
 
 
@@ -19,7 +18,7 @@ A personal agent for gym owners that runs on a Fly.io Sprite. Owners ask what's 
 <img src="https://img.shields.io/badge/Node-20%2B-2ee59d?labelColor=0b0d10&style=flat-square" alt="Node 20+">
 <img src="https://img.shields.io/badge/license-Proprietary-e5484d?labelColor=0b0d10&style=flat-square" alt="License: proprietary">
 
-[levflex.com](https://levflex.com) · [Watch the demo](docs/levflex-agent-demo.mp4) · Built for [Fly.io Hacksgiving](https://fly.io/hacksgiving/), Nov 23–29, 2026
+[levflex.com](https://levflex.com) · [Watch the demo](#demo) · Built for [Fly.io Hacksgiving](https://fly.io/hacksgiving/), Nov 23–29, 2026
 
 </div>
 
@@ -27,9 +26,9 @@ A personal agent for gym owners that runs on a Fly.io Sprite. Owners ask what's 
 
 <div align="center">
 
-<a href="docs/levflex-agent-demo.mp4"><img src="docs/demo.gif" alt="Levflex Agent demo: asking who's on today, recording a cash payment with a Confirm card, undoing it, and asking about income" width="100%"></a>
+https://github.com/user-attachments/assets/e535328b-21e0-470c-90a2-e8fb28fb05dd
 
-**[▶ Watch the full demo with sound (1:08)](docs/levflex-agent-demo.mp4)**
+Press play for the 1-minute demo, with sound.
 
 </div>
 
@@ -60,7 +59,7 @@ Most private gyms and personal trainers aren't software people. Gym software, ou
 | An agent that runs on Fly.io Sprites | The agent is a Node service on its own Sprite (`sprite-env services create … --http-port 8080`), served at the Sprite's URL. |
 | Uses at least one connector | **Two:** the **Anthropic** connector for Claude, and a **Custom API** connector named `levflex` for the Levflex agent API. |
 | Built during Hacksgiving week | Built Nov 23–29, 2026. See the commit history. |
-| Link to code, demo, description | This repo, [the demo video](docs/levflex-agent-demo.mp4), and the summary at the top. |
+| Link to code, demo, description | This repo, [the demo video](#demo), and the summary at the top. |
 
 ## How it works
 

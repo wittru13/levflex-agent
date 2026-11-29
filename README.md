@@ -33,7 +33,7 @@ A personal agent for gym owners that runs on a Fly.io Sprite. Owners ask what's 
 
 ## The problem
 
-Most private gyms and personal trainers aren't software people. Gym software, ours included, is a maze of screens: payments in one place, attendance in another, reports somewhere else. Owners end up writing things on paper or texting themselves, then entering it all later, or never. The owner of the first gym on Levflex was dictating their daily takings to ChatGPT so he'd have something for his taxes.
+Most private gyms and personal trainers aren't software people. Gym software, ours included, is a maze of screens: payments in one place, attendance in another, reports somewhere else. Owners end up writing things on paper or texting themselves, then entering it all later, or never. The owner of the first gym on Levflex was dictating their daily takings to ChatGPT so they'd have something for their taxes.
 
 **The agent does the clicking.** The owner talks to it the way they'd talk to a front-desk assistant, from their phone, between sessions.
 

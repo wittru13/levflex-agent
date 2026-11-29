@@ -36,8 +36,12 @@ function entries(list) {
 
 function pick(list, test) {
   const hit = entries(list).find(test);
-  return hit?.gateway_base_url ?? null;
+  if (!hit) return null;
+  // Gateway URLs are /v1/gateway/<provider>/<connection id>.
+  return hit.gateway_base_url ?? (hit.provider && hit.id ? `https://api.sprites.dev/v1/gateway/${hit.provider}/${hit.id}` : null);
 }
+
+const nameOf = (c) => String(c.name ?? c.provider_account_name ?? c.connection_name ?? "").toLowerCase();
 
 /** Base URL for Claude: the Anthropic connector on a Sprite, else api.anthropic.com. */
 export async function anthropicConfig() {
@@ -57,7 +61,7 @@ export async function levflexConfig() {
     return { baseURL: process.env.LEVFLEX_API_URL.replace(/\/+$/, ""), headers, via: process.env.LEVFLEX_TOKEN ? "LEVFLEX_TOKEN (local)" : "env" };
   }
   const list = await gatewayList();
-  const url = pick(list, (c) => String(c.name ?? c.connection_name ?? "").toLowerCase() === name);
+  const url = pick(list, (c) => String(c.provider ?? "") === "custom_api" && nameOf(c) === name);
   if (url) return { baseURL: url.replace(/\/+$/, ""), headers: {}, via: `Sprites Custom API connector "${name}"` };
   throw new Error(`No Levflex access: add a Custom API connector named "${name}" for this Sprite, or set LEVFLEX_API_URL and LEVFLEX_TOKEN locally.`);
 }
